@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+    let fiberNode = null;
+
+    let workInProgressFiberNode = null;
+
+    const ReactRender = (component) => {
+        // RENDER
+        if (fiberNode) {
+            workInProgressFiberNode = fiberNode;
+        } else {
+            workInProgressFiberNode = {
+                component,
+                state: null,
+                html: null
+            }
+        }
+        const htmlString = component()
+        fiberTree = workInProgressFiberNode;
+        workInProgressFiberNode = null;
+
+        // commit
+        document.getElementById('root').innerHTML = htmlString;
+    }
+
+    function useState(initValue) {
+        workInProgressFiberNode.state = initValue;
+
+        return [workInProgressFiberNode.state, (newValue) => {
+            workInProgressFiberNode.state = newValue
+            ReactRender(workInProgressFiberNode.component)
+        }]
+    }
+
+
+    function Component() {
+        const [count, setCount] = useState(0)
+        return '<div>Hello World</div>'
+    }
+
+    ReactRender(Component)
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<body>
+<div id="root"></div>
+
+<script>
+    function useState(initValue) {
+        return [initValue]
+    }
+
+    function Component() {
+        const [value] = useState(12)
+        return 'some JSX'
+    }
+
+    const React = {
+        render: (component) => {
+            const JSX = component();
+            document.getElementById('root').innerHTML = JSX;
+        }
+    }
+
+    React.render(Component)
+
+</script>
+
+
+</body>
+</html>
