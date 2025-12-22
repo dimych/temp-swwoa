@@ -13,7 +13,7 @@ export type GetTrackDetailsOutput = {
 export const getTrack = (trackId: string) => {
     const promise: Promise<GetTrackDetailsOutput> = fetch('https://musicfun.it-incubator.app/api/1.0/playlists/tracks/' + trackId, {
         headers: {
-            'api-key': 'df73a86e-2d94-4dbf-8fa7-9c28f8d2e817'
+           // 'api-key': '8fef2f5b-1e1e-48a3-802e-10b7d5962ab4'
         }
     }).then(res => res.json())
 
@@ -39,7 +39,7 @@ export type GetTrackListOutput = {
 export const getTracks = () => {
     const promise: Promise<GetTrackListOutput> = fetch('https://musicfun.it-incubator.app/api/1.0/playlists/tracks', {
         headers: {
-            'api-key': 'df73a86e-2d94-4dbf-8fa7-9c28f8d2e817'
+          //  'api-key': '8fef2f5b-1e1e-48a3-802e-10b7d5962ab4'
         }
     }).then(res => res.json())
 
